@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="cy-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Welsh Valley Voice — Lleisiau'r Cymoedd</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <span class="logo-flag" aria-hidden="true">🏴󠁧󠁢󠁷󠁬󠁳󠁿</span>
+      <div>
+        <h1>Welsh Valley Voice</h1>
+        <p class="subtitle">Lleisiau'r Cymoedd — Clone &amp; Speak with a Welsh Valleys Accent</p>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ── Left column: voice management ──────────────────────────────────── -->
+    <section class="card" id="voices-panel">
+      <h2>Voices <span class="badge" id="voice-count">0</span></h2>
+
+      <div class="voice-list" id="voice-list">
+        <p class="empty-msg">Loading voices…</p>
+      </div>
+
+      <details class="upload-section">
+        <summary>+ Upload a voice sample</summary>
+        <div class="upload-body">
+          <p class="hint">
+            Upload 10–30 seconds of clean speech (WAV/MP3). The app will clone
+            that speaker's voice and apply a Welsh valleys quality to it.
+          </p>
+          <label for="voice-name">Speaker name</label>
+          <input id="voice-name" type="text" placeholder="e.g. Mam, Dai, Sian…" maxlength="50" />
+
+          <label for="voice-file">Audio sample</label>
+          <input id="voice-file" type="file" accept="audio/*" />
+
+          <div id="upload-progress" class="progress-bar" hidden>
+            <div class="progress-fill" id="upload-fill"></div>
+          </div>
+          <button id="upload-btn" class="btn btn-secondary">Upload &amp; Clone</button>
+          <p id="upload-status" class="status-msg"></p>
+        </div>
+      </details>
+    </section>
+
+    <!-- ── Right column: synthesizer ──────────────────────────────────────── -->
+    <section class="card" id="synth-panel">
+      <h2>Speak</h2>
+
+      <label for="synth-voice">Voice</label>
+      <select id="synth-voice"></select>
+
+      <label for="synth-accent">Valley Region</label>
+      <select id="synth-accent">
+        <option value="rhondda" selected>Rhondda</option>
+        <option value="merthyr">Merthyr Tydfil</option>
+        <option value="aberdare">Aberdare (Cynon Valley)</option>
+      </select>
+
+      <label for="synth-lang">Language</label>
+      <select id="synth-lang">
+        <option value="en" selected>English 🇬🇧</option>
+        <option value="cy">Welsh (Cymraeg) 🏴󠁧󠁢󠁷󠁬󠁳󠁿</option>
+        <option value="fr">French 🇫🇷</option>
+        <option value="de">German 🇩🇪</option>
+        <option value="es">Spanish 🇪🇸</option>
+        <option value="it">Italian 🇮🇹</option>
+        <option value="pt">Portuguese 🇵🇹</option>
+        <option value="pl">Polish 🇵🇱</option>
+      </select>
+
+      <label for="synth-text">
+        Text
+        <span id="char-count" class="char-count">0 / 1000</span>
+      </label>
+      <textarea
+        id="synth-text"
+        rows="6"
+        maxlength="1000"
+        placeholder="Type your text here, butt. It'll come out lovely, like…"
+      ></textarea>
+
+      <div class="phrase-chips">
+        <span class="chip-label">Quick phrases:</span>
+        <button class="chip" data-phrase="Bore da! Sut mae pethau heddiw?">Bore da!</button>
+        <button class="chip" data-phrase="Iawn butt, how's it going then?">Iawn butt</button>
+        <button class="chip" data-phrase="Come on boys, let's get it done, innit!">Come on boys</button>
+        <button class="chip" data-phrase="It's lovely, it is. Proper tidy, like.">Proper tidy</button>
+        <button class="chip" data-phrase="Alright love, cup of tea?">Cup of tea</button>
+        <button class="chip" data-phrase="Duw, Duw — you'll never believe it!">Duw, Duw</button>
+      </div>
+
+      <button id="synth-btn" class="btn btn-primary">
+        <span id="synth-btn-text">Generate Speech</span>
+        <span id="synth-spinner" class="spinner" hidden></span>
+      </button>
+      <p id="synth-status" class="status-msg"></p>
+
+      <!-- Audio player -->
+      <div id="player-section" hidden>
+        <div class="player-card">
+          <audio id="audio-player" controls></audio>
+          <a id="download-link" class="btn btn-outline" download>Download WAV</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── History ─────────────────────────────────────────────────────────── -->
+    <section class="card full-width" id="history-panel">
+      <h2>History</h2>
+      <div id="history-list" class="history-list">
+        <p class="empty-msg">No audio generated yet.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Powered by <strong>Coqui XTTS v2</strong> &amp; FastAPI · Built with pride in the valleys</p>
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

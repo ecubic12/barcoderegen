@@ -1,0 +1,17 @@
+fastapi>=0.111.0
+uvicorn[standard]>=0.30.0
+python-multipart>=0.0.9
+pydantic>=2.7.0
+
+# Primary TTS / voice cloning — Coqui XTTS v2
+# Requires PyTorch; install torch separately for your hardware:
+#   CPU:  pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cpu
+#   CUDA: pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu118
+TTS>=0.22.0
+
+# Fallback TTS (no voice cloning, British English accent)
+gTTS>=2.5.0
+
+# Audio processing
+soundfile>=0.12.1
+numpy>=1.26.0
