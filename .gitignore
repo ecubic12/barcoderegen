@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+*.egg-info/
+
+# Generated audio output
+static/audio/
+
+# Uploaded voice samples and metadata
+voices/
+
+# Uploads staging
+uploads/
+
+# Environment
+.env
