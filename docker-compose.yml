@@ -1,0 +1,13 @@
+services:
+  welsh-voice:
+    build: .
+    ports:
+      - "127.0.0.1:8000:8000"   # localhost only — not exposed to your network
+    volumes:
+      - voices_data:/app/voices      # voice samples persist between restarts
+      - audio_data:/app/static/audio # generated audio persists between restarts
+    restart: unless-stopped
+
+volumes:
+  voices_data:
+  audio_data:
