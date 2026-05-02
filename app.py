@@ -67,19 +67,39 @@ def get_tts():
             _tts_model = TTS("tts_models/multilingual/multi-dataset/xtts_v2", gpu=False)
             logger.info("XTTS v2 loaded successfully.")
         except ImportError:
-            logger.warning("Coqui TTS not installed; using gTTS fallback.")
-            _tts_model = "gtts_fallback"
+            logger.warning("Coqui TTS not installed; using espeak-ng fallback.")
+            _tts_model = "espeak_fallback"
         except Exception as e:
-            logger.error(f"Failed to load XTTS v2: {e}. Falling back to gTTS.")
-            _tts_model = "gtts_fallback"
+            logger.error(f"Failed to load XTTS v2: {e}. Falling back to espeak-ng.")
+            _tts_model = "espeak_fallback"
     return _tts_model
 
 
-def synthesize_gtts_fallback(text: str, output_path: str, lang: str = "en") -> str:
-    """Fallback TTS using gTTS (no voice cloning, basic accent)."""
-    from gtts import gTTS
-    tts = gTTS(text=text, lang=lang, slow=False, tld="co.uk")
-    tts.save(output_path)
+# Language code → espeak-ng voice mapping
+ESPEAK_VOICE_MAP = {
+    "en":  "en-gb",   # British English — closest to Welsh valleys
+    "cy":  "cy",      # Welsh (Cymraeg)
+    "fr":  "fr",
+    "de":  "de",
+    "es":  "es",
+    "it":  "it",
+    "pt":  "pt",
+    "pl":  "pl",
+}
+
+
+def synthesize_espeak_fallback(text: str, output_path: str, lang: str = "en") -> str:
+    """Offline TTS via espeak-ng — British English voice, no voice cloning."""
+    import subprocess
+    voice = ESPEAK_VOICE_MAP.get(lang, "en-gb")
+    # espeak-ng outputs WAV; -s 145 is a pleasant speaking rate
+    result = subprocess.run(
+        ["espeak-ng", "-v", voice, "-s", "145", "-w", output_path, text],
+        capture_output=True,
+        text=True,
+    )
+    if result.returncode != 0:
+        raise RuntimeError(f"espeak-ng failed: {result.stderr}")
     return output_path
 
 
@@ -90,8 +110,8 @@ def synthesize_xtts(
     language: str = "en",
 ) -> str:
     model = get_tts()
-    if model == "gtts_fallback":
-        return synthesize_gtts_fallback(text, output_path, lang=language)
+    if model == "espeak_fallback":
+        return synthesize_espeak_fallback(text, output_path, lang=language)
 
     if speaker_wav and Path(speaker_wav).exists():
         model.tts_to_file(
